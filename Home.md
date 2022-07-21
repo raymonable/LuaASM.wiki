@@ -102,6 +102,25 @@ Waits for `(number)` milliseconds. *`wait (number)` is the supplement for TPScri
 `tick`
 Waits for the next Heartbeat. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
 
+### Deprecated Instructions
+
+These are instructions that are only kept for support and have supplements that work better.
+
+They may be removed with any commit
+
+
+`add (variable) (number)`
+Adds `(variable)` and `(number)` together. Replaced by `opr $add`.
+***
+`sub (variable) (number)`
+Subtracts `(variable)` and `(number)`. Replaced by `opr $sub`.
+***
+`mul (variable) (number)`
+Multiplies `(variable)` and `(number)` together. Replaced by `opr $mul`.
+***
+`div (variable) (number)`
+Divides `(variable)` and `(number)` together. Replaced by `opr $div`.
+
 ### Jump Labels
 Jump labels are used for `jmp`, `jmpif`, and `jmpfnc`.
 
