@@ -78,9 +78,6 @@ Valid types and what they do:
 `hook (tohook) (path) (allowinteruptions / boolean)`
 Hooks to an RBXScriptSignal to jump to a `jmp` label. (May be broken right now) (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
 ***
-`setfhook (writeable variable arguments)`
-Sets the supplied writeable variable arguments to the return values of the hook. *Use only in a hooked jump.* (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
-***
 `end`
 Stops the script. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
 ***
@@ -90,7 +87,7 @@ Jumps to the specified `jmp` label. (![](https://github.com/raymonable/LuaASM/bl
 `jmpif (variable) (label)`
 Jumps to the specified `jmp` label if `(variable)` is true. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/GreenDotDownscaled.png?raw=true))
 ***
-`ret`
+`ret (optional return values)`
 Ends a `VF` with or without additional return values *likely functions differently in TPScript* (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
 ***
 `halt (number)`
@@ -125,23 +122,20 @@ They are defined by `::name` or `@name` (exclusively for LuaASM), and allow you 
 
 ### Virtual Functions
 Virtual functions are essentially just the interpreter wrapped in a lua function.
-They will still affect the primary environment (for now) and don't support arguments (for now).
+They support arguments and return values.
 
-`VF`s are unfinished, so use them cautiously, code may not function by the latest commit.
-
-They are defined by `:-` (exclusively for LuaASM), and won't act similarly to `jmp` labels.
+They are defined by `:-` (exclusively for LuaASM), and are only callable from `call`, `safecall`, `callset`, and `safecallset`.
 Also, they will be ignored by the interpreter; meaning they can be placed just about anywhere without issues.
+
+**Virtual functions have not been fully tested. Specifically, calling a function within a function. Report any bugs to me (discord tag is in `asm.lua`)**
 
 Example:
 ```
-:-test;
-log test;
-set _a 0;
-ret _a; cmt you have to always end your functions with a ret. you can add additional return values here and use setfvfunc to retrieve em (for now);
-
-call test; cmt eventually setfvfunc will be replaced by just a callset, but this'll have to do for now;
-setfvfunc a;
-log a; cmt prints 0;
+:-test a; cmt a is an argument;
+log a;
+ret a; cmt just returns the "a" argument because i'm lazy;
+callset b test 10; cmt calls the test virtual function and sets the "b" variable to the return value;
+log b;
 ```
 
 ### Additional Information (about LuaASM / TPScript)
