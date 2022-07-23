@@ -127,7 +127,7 @@ They support arguments and return values.
 They are defined by `:-` (exclusively for LuaASM), and are only callable from `call`, `safecall`, `callset`, and `safecallset`.
 Also, they will be ignored by the interpreter; meaning they can be placed just about anywhere without issues.
 
-**Virtual functions have not been fully tested. Specifically, calling a function within a function. Report any bugs to me (discord tag is in `asm.lua`)**
+*Calling a virtual function inside a virtual function seems to work fine. If there's any issues, please shoot me a dm (tag is in `asm.lua`)*
 
 Example:
 ```
