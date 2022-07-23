@@ -28,6 +28,9 @@ Sets a variable to an index of an object. (![](https://github.com/raymonable/Lua
 `set (variable) (value)`
 Sets a variable with a value. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/GreenDotDownscaled.png?raw=true))
 ***
+`setstr (variable) (string)`
+Sets a variable with a string. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/GreenDotDownscaled.png?raw=true))
+***
 `log (variable)`
 Logs a variable to the console. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/GreenDotDownscaled.png?raw=true))
 ***
@@ -122,7 +125,7 @@ They are defined by `::name` or `@name` (exclusively for LuaASM), and allow you 
 
 ### Virtual Functions
 Virtual functions are essentially just the interpreter wrapped in a lua function.
-They support arguments and return values.
+They support jump labels, arguments and return values.
 
 They are defined by `:-` (exclusively for LuaASM), and are only callable from `call`, `safecall`, `callset`, and `safecallset`.
 Also, they will be ignored by the interpreter; meaning they can be placed just about anywhere without issues.
