@@ -76,7 +76,7 @@ Valid types and what they do:
 ```
 ***
 `hook (tohook) (path) (allowinteruptions / boolean)`
-Hooks to an RBXScriptSignal to jump to a `jmp` label. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
+Hooks to an RBXScriptSignal to jump to a `jmp` label. (May be broken right now) (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
 ***
 `setfhook (writeable variable arguments)`
 Sets the supplied writeable variable arguments to the return values of the hook. *Use only in a hooked jump.* (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
@@ -90,11 +90,8 @@ Jumps to the specified `jmp` label. (![](https://github.com/raymonable/LuaASM/bl
 `jmpif (variable) (label)`
 Jumps to the specified `jmp` label if `(variable)` is true. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/GreenDotDownscaled.png?raw=true))
 ***
-`jmpfnc (label)`
-Jumps to the specific `jmp` label, and allows for `ret` to be used. *May be added to TPScript.* (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
-***
 `ret`
-Returns to the place where `jmpfnc` was last called. *May be added to TPScript.* (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
+Ends a `VF` with or without additional return values *likely functions differently in TPScript* (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
 ***
 `halt (number)`
 Waits for `(number)` milliseconds. *`wait (number)` is the supplement for TPScript.* (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
@@ -122,9 +119,30 @@ Multiplies `(variable)` and `(number)` together. Replaced by `opr $mul`.
 Divides `(variable)` and `(number)` together. Replaced by `opr $div`.
 
 ### Jump Labels
-Jump labels are used for `jmp`, `jmpif`, and `jmpfnc`.
+Jump labels are used for `jmp` and `jmpif`.
 
 They are defined by `::name` or `@name` (exclusively for LuaASM), and allow you to move to different points in your script.
+
+### Virtual Functions
+Virtual functions are essentially just the interpreter wrapped in a lua function.
+They will still affect the primary environment (for now) and don't support arguments (for now).
+
+`VF`s are unfinished, so use them cautiously, code may not function by the latest commit.
+
+They are defined by `:-` (exclusively for LuaASM), and won't act similarly to `jmp` labels.
+Also, they will be ignored by the interpreter; meaning they can be placed just about anywhere without issues.
+
+Example:
+```
+:-test;
+log test;
+set _a 0;
+ret _a; cmt you have to always end your functions with a ret. you can add additional return values here and use setfvfunc to retrieve em (for now);
+
+call test; cmt eventually setfvfunc will be replaced by just a callset, but this'll have to do for now;
+setfvfunc a;
+log a; cmt prints 0;
+```
 
 ### Additional Information (about LuaASM / TPScript)
 TPScript will only run your script until it reaches the last instruction.
