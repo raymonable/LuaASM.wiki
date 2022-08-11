@@ -101,10 +101,11 @@ Waits for the next Heartbeat. (![](https://github.com/raymonable/LuaASM/blob/mai
 
 ### Deprecated Instructions
 
-These are instructions that are only kept for support and have supplements that work better.
+There are currently no deprecated instructions.
 
-They may be removed with any commit
+### Discontinued Instructions
 
+Replace with `opr`:
 
 `add (variable) (number)`
 Adds `(variable)` and `(number)` together. Replaced by `opr $add`.
