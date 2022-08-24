@@ -10,6 +10,9 @@ Instructions marked with a:
 `call (function) (arguments)`
 Calls a Lua / Luau function. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/GreenDotDownscaled.png?raw=true))
 ***
+`callif (function) (boolean variable) (arguments)`
+Calls a Lua / Luau function if the boolean variable is true. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/GreenDotDownscaled.png?raw=true))
+***
 `callset (towrite) (function) (arguments)`
 Calls a Lua / Luau function, and sets `(towrite)` to the return value. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/GreenDotDownscaled.png?raw=true))
 ***
@@ -31,6 +34,9 @@ Sets a variable with a value. (![](https://github.com/raymonable/LuaASM/blob/mai
 `setstr (variable) (string)`
 Sets a variable with a string. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/GreenDotDownscaled.png?raw=true))
 ***
+`settbl (variable) (arguments)`
+Sets a variable with a table filled with arguments. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/GreenDotDownscaled.png?raw=true))
+***
 `log (variable)`
 Logs a variable to the console. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/GreenDotDownscaled.png?raw=true))
 ***
@@ -42,6 +48,12 @@ Logs the contents of a table to the console. (![](https://github.com/raymonable/
 ***
 `ls (string)`
 Loadstring a script. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
+***
+`rpt (boolean variable)`
+Starts a repeat loop, that will only loop if the boolean is true. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
+***
+`loop`
+Ends a loop if a `rpt` has been instructed already. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
 ***
 `opp (variable)`
 Sets a boolean variable to the opposite of itself. *TPScript uses `not`, so it's considered incompatible.* (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
@@ -84,12 +96,6 @@ Hooks to an RBXScriptSignal to jump to a `jmp` label. (May be broken right now) 
 `end`
 Stops the script. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
 ***
-`jmp (label)`
-Jumps to the specified `jmp` label. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/GreenDotDownscaled.png?raw=true))
-***
-`jmpif (variable) (label)`
-Jumps to the specified `jmp` label if `(variable)` is true. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/GreenDotDownscaled.png?raw=true))
-***
 `ret (optional return values)`
 Ends a `VF` with or without additional return values *likely functions differently in TPScript* (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
 ***
@@ -101,7 +107,11 @@ Waits for the next Heartbeat. (![](https://github.com/raymonable/LuaASM/blob/mai
 
 ### Deprecated Instructions
 
-There are currently no deprecated instructions.
+`jmp (label)`
+Jumps to the specified `jmp` label.
+***
+`jmpif (variable) (label)`
+Jumps to the specified `jmp` label if `(variable)` is true.
 
 ### Discontinued Instructions
 
@@ -120,6 +130,9 @@ Multiplies `(variable)` and `(number)` together. Replaced by `opr $mul`.
 Divides `(variable)` and `(number)` together. Replaced by `opr $div`.
 
 ### Jump Labels
+
+**Please use VFs for new work. Jump Labels have been deprecated to allow for compilers to be sensibly completed.**
+
 Jump labels are used for `jmp` and `jmpif`.
 
 They are defined by `::name` or `@name` (exclusively for LuaASM), and allow you to move to different points in your script.
