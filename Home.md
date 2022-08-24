@@ -55,6 +55,9 @@ Starts a repeat loop, that will only loop if the boolean is true. (![](https://g
 `loop`
 Ends a loop if a `rpt` has been instructed already. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
 ***
+`cat (to write) (to concat)`
+Concats the argumented strings together and sets the variable. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
+***
 `opp (variable)`
 Sets a boolean variable to the opposite of itself. *TPScript uses `not`, so it's considered incompatible.* (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
 ***
