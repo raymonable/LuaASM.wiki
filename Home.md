@@ -11,7 +11,7 @@ Instructions marked with a:
 Calls a Lua / Luau function. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/GreenDotDownscaled.png?raw=true))
 ***
 `callif (function) (boolean variable) (arguments)`
-Calls a Lua / Luau function if the boolean variable is true. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/GreenDotDownscaled.png?raw=true))
+Calls a Lua / Luau function if the boolean variable is true. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/YellowDotDownscaled.png?raw=true))
 ***
 `callset (towrite) (function) (arguments)`
 Calls a Lua / Luau function, and sets `(towrite)` to the return value. (![](https://github.com/raymonable/LuaASM/blob/main/wiki_assets/GreenDotDownscaled.png?raw=true))
