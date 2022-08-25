@@ -132,6 +132,8 @@ Multiplies `(variable)` and `(number)` together. Replaced by `opr $mul`.
 `div (variable) (number)`
 Divides `(variable)` and `(number)` together. Replaced by `opr $div`.
 
+*The above instructions only work if you enable the Full Compatibility plugin.*
+
 ### Jump Labels
 
 **Please use VFs for new work. Jump Labels have been deprecated to allow for compilers to be sensibly completed.**
